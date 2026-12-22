@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Mine Change · Prashant Ambati</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      --a: #245a9b;
+      --dark: #142a32;
+      margin: auto;
+      background: #f3f4ee;
+      color: var(--dark);
+      max-width: 1280px;
+      padding: 28px 5vw 70px;
+      font: 16px/1.5 system-ui;
+    }
+    header,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header,
+    footer,
+    small,
+    output,
+    .tag {
+      font:
+        13px/1.5 ui-monospace,
+        monospace;
+    }
+    header {
+      padding-bottom: 22px;
+      border-bottom: 1px solid #cad3cd;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+    a:hover {
+      color: var(--a);
+    }
+    h1 {
+      font-size: clamp(46px, 7.2vw, 94px);
+      letter-spacing: -0.07em;
+      line-height: 1.05;
+      margin: 14px 0;
+    }
+    h1 span,
+    .tag,
+    output {
+      color: var(--a);
+    }
+    h2 {
+      font-size: 23px;
+      letter-spacing: -0.04em;
+      margin: 0 0 12px;
+    }
+    p {
+      max-width: 80ch;
+      margin: 10px 0 16px;
+    }
+    article {
+      margin: 40px 0 28px;
+    }
+    article p {
+      font-size: clamp(17px, 2vw, 22px);
+      max-width: 58ch;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(255px, 30%) minmax(0, 1fr);
+      gap: 16px;
+    }
+    aside,
+    section,
+    .panel {
+      min-width: 0;
+      border-radius: 18px;
+      background: white;
+      border: 1px solid #d6dfd8;
+      padding: clamp(16px, 2.3vw, 30px);
+    }
+    section {
+      background: var(--dark);
+      border: none;
+      color: #f5fffa;
+    }
+    section small {
+      color: #b5d2d8;
+    }
+    .panel {
+      margin: 16px 0;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 550;
+      margin-bottom: 20px;
+    }
+    output {
+      float: right;
+    }
+    input,
+    select {
+      width: 100%;
+      accent-color: var(--a);
+      margin: 9px 0 0;
+    }
+    button,
+    select {
+      cursor: pointer;
+      background: var(--a);
+      color: white;
+      border: 0;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font: 600 14px system-ui;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    button:hover {
+      filter: brightness(1.14);
+    }
+    button.secondary,
+    select {
+      background: #e5ece9;
+      color: #153037;
+    }
+    section button {
+      background: #c0f5da;
+      color: #102b33;
+    }
+    #controls {
+      margin: 20px 0;
+    }
+    #metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    strong {
+      display: block;
+      font-size: clamp(21px, 3vw, 40px);
+      letter-spacing: -0.055em;
+      line-height: 1.25;
+      margin: 6px 0;
+    }
+    section strong {
+      color: #a8d5ff;
+    }
+    svg {
+      width: 100%;
+      display: block;
+      margin: 16px auto;
+    }
+    footer {
+      margin-top: 30px;
+    }
+    small {
+      color: #45616a;
+    }
+    .scale {
+      background: #edf1ef;
+      border-radius: 6px;
+      overflow: hidden;
+      height: 10px;
+      margin: 5px 0 15px;
+    }
+    .scale i {
+      display: block;
+      height: 100%;
+      background: var(--a);
+    }
+    details {
+      margin: 18px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .board span {
+      border: 2px solid #6c8489;
+      background: #223d45;
+      border-radius: 8px;
+      text-align: center;
+      padding: 12px 0;
+      font: 600 clamp(18px, 2.4vw, 32px) monospace;
+    }
+    .board span.cue {
+      background: #ffe2a1;
+      color: #192933;
+      border: 2px solid white;
+      outline: 2px dashed #ffe2a1;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+    }
+    .actions button {
+      flex: 1;
+      min-height: 52px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    td,
+    th {
+      padding: 12px;
+      text-align: right;
+      border-bottom: 1px solid #ced8d7;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    .test main {
+      grid-template-columns: 1fr;
+    }
+    .test aside,
+    .test article,
+    .test header,
+    .test footer,
+    .test .panel,
+    .test details,
+    .test #csv {
+      display: none;
+    }
+    .test main {
+      max-width: 720px;
+      margin: auto;
+    }
+    .test {
+      padding-top: 12px;
+    }
+    .test section {
+      touch-action: manipulation;
+    }
+    @media (max-width: 780px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      article {
+        margin: 24px 0;
+      }
+      aside {
+        padding: 16px;
+      }
+      #controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 12px 0;
+      }
+      label {
+        margin: 0;
+      }
+      small,
+      output {
+        font-size: 12px;
+      }
+      body {
+        padding: 20px 4vw 40px;
+      }
+      #metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+      #metrics div:last-child {
+        grid-column: 1/-1;
+      }
+      svg text {
+        font-size: 18px;
+      }
+      .board span {
+        padding: 10px 0;
+      }
+    }
+  </style>
+  <header>
+    <a href="https://prashant-ambati.github.io/Prashant-ambati/"
+      >PA / Project index</a
+    ><a href="https://github.com/Prashant-ambati/mine-change"
+      >Code &amp; tests ↗</a
+    >
+  </header>
+  <article>
+    <div class="tag">
+      SAFETY STUDIES / 03 &nbsp; · &nbsp; SE61202 · Occupational Safety
+      Engineering / IM61212 · Safety and Risk Analytics
+    </div>
+    <h1>Mine Change<span>.</span></h1>
+    <p>
+      When did the frequency of major coal-mine explosions change, and did that
+      knowledge improve prediction?
+    </p>
+  </article>
+  <main>
+    <aside>
+      <h2>Model settings</h2>
+      <div id="controls"></div>
+      <div class="row">
+        <button class="secondary" id="reset">Reset</button
+        ><button id="csv">Export CSV ↓</button>
+      </div>
+    </aside>
+    <section>
+      <small id="kicker"></small>
+      <div id="metrics"></div>
+      <div id="plot"></div>
+      <div id="insight"></div>
+    </section>
+  </main>
+  <div class="panel" id="analysis"></div>
+  <details open>
+    <summary>Method and limitations</summary>
+    <p>
+      Each event involved at least ten deaths. The data lack worker-hours,
+      workforce size and mine counts. These are calendar frequencies, not worker
+      risk or evidence of a causal intervention. Source:
+      <a
+        href="https://stat.ethz.ch/R-manual/R-devel/library/boot/html/coal.html"
+        >R boot::coal</a
+      >.
+    </p>
+  </details>
+  <footer>
+    Prashant Ambati · IIT Kharagpur
+    <a href="https://github.com/Prashant-ambati/mine-change#reproduce"
+      >Reproduce results ↗</a
+    >
+  </footer>
+  <script type="module" src="./app.mjs"></script>
+</html>
