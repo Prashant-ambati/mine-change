@@ -4,6 +4,28 @@ When did the frequency of major coal-mine explosions change, and did that knowle
 
 **[Open live demo](https://prashant-ambati.github.io/mine-change/)** · [Model](model.mjs) · [Tests](model.test.mjs) · [Reference CSV](reference.csv)
 
+**[Try the decision analysis](https://prashant-ambati.github.io/mine-change/#research)** · [C++ reference](kernel.hpp) · [Benchmark](bench.csv)
+
+## Can a simpler model forecast better?
+
+On 1947–1961, the ten-year window achieves **1.117 nats** mean negative log predictive probability versus **1.223** for the change model and **1.729** for the constant model. This changes the interpretation of the initial two-model comparison. A recent baseline is competitive once forecasts can adapt each year.
+
+### Rolling forecast design
+
+The original test scores an entire future block without updating. Here the forecast origin advances one calendar year after each observation. All three models use the same Gamma prior. The constant model uses all past years, the window model uses only the most recent W, and the one-change model averages over eligible splits with weights recalculated at each origin. The change model assumes exactly one change in the training prefix. Scores include the log-factorial term. Average negative log probability rewards calibrated probability on observed counts and is minimized.
+
+The candidate window is a sensitivity parameter. Selecting it after seeing scores is exploratory. Fifteen test years do not establish a winner across periods. Exposure and production changes remain unobserved.
+
+JS uses differences of integrated log likelihoods. C++ independently evaluates the negative binomial mass by recurrence. The comparison covers all 28 windows from three to thirty years at the default holdout, minimum segment and prior, producing 420 forecast rows.
+
+![Decision analysis at the default settings](analysis.png)
+
+## Validation
+
+Run `make test` with a C++20 compiler, Make and Node 20+. The parity check compares 3,780 numeric output cells against a separate native implementation at absolute tolerance 1e−9. This checks numerical consistency, not field validity. Run `make bench` for the native sweep.
+
+On an Apple M2 with Apple Clang 17 and -O3, the median was 1,982.69 microseconds for a complete 420-row sweep. The benchmark reads the inputs once and discards one warm-up batch. It times eleven batches of 100 sweeps, including result allocation and a checksum. Each batch is divided by 100. Input parsing, network access and browser rendering are excluded. Times are machine-specific.
+
 ![Interactive dashboard](preview.png)
 
 Independent educational project aligned with [SE61202 · Occupational Safety Engineering / IM61212 · Safety and Risk Analytics](https://erp.iitkgp.ac.in/ERPWebServices/curricula/CurriculaSubjectsList.jsp?curr_type=NEW&splCode=SE&stuType=PG) at IIT Kharagpur. No institutional endorsement.

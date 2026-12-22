@@ -297,6 +297,77 @@
         padding: 10px 0;
       }
     }
+    #research {
+      scroll-margin: 16px;
+    }
+    #research h2 {
+      margin-top: 14px;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 28px;
+      align-items: center;
+      padding: 22px 0;
+    }
+    #result {
+      font-size: clamp(24px, 3vw, 36px);
+      color: var(--a);
+    }
+    .series {
+      margin-bottom: 15px;
+    }
+    .line {
+      display: grid;
+      grid-template-columns: 108px 1fr 82px;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .line div {
+      background: #edf1ef;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .line i {
+      display: block;
+      height: 13px;
+      background: var(--a);
+    }
+    .line:nth-child(3) i {
+      background: #337567;
+    }
+    .line samp {
+      text-align: right;
+    }
+    .scroll {
+      max-height: 320px;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #eaf0ed;
+    }
+    tr:hover {
+      background: #f4f5f1;
+    }
+    #research .row:last-child {
+      border-top: 1px solid #d6dfd8;
+      padding-top: 18px;
+      font-size: 14px;
+    }
+    @media (max-width: 780px) {
+      .split {
+        display: block;
+      }
+      #compare {
+        margin-top: 22px;
+      }
+      .line {
+        grid-template-columns: 92px 1fr 75px;
+      }
+    }
   </style>
   <header>
     <a href="https://prashant-ambati.github.io/Prashant-ambati/"
@@ -304,6 +375,7 @@
     ><a href="https://github.com/Prashant-ambati/mine-change"
       >Code &amp; tests ↗</a
     >
+    <a href="#research">Decision analysis ↓</a>
   </header>
   <article>
     <div class="tag">
@@ -332,6 +404,43 @@
       <div id="insight"></div>
     </section>
   </main>
+  <div id="research" class="panel">
+    <div class="row">
+      <span class="tag">02 / DECISION ANALYSIS</span
+      ><button id="extract">Analysis CSV ↓</button>
+    </div>
+    <h2>Can a simpler model forecast better?</h2>
+    <p>
+      At the start of each test year, refit using only earlier observations.
+      Compare the constant rate, a single possible change with an unknown date,
+      and a moving window.
+    </p>
+    <div class="split">
+      <div>
+        <label
+          ><span id="caption"></span><output id="choice"></output
+          ><input id="scenario" type="range"
+        /></label>
+        <strong id="result"></strong>
+        <p id="explanation"></p>
+      </div>
+      <div id="compare"></div>
+    </div>
+    <div class="scroll" tabindex="0"><table id="evidence"></table></div>
+    <p>
+      The table lists predicted annual counts and the lowest-loss model for each
+      year. The chart uses probability assigned to the observed count, so lower
+      bars are better.
+    </p>
+    <div class="row">
+      <small
+        >C++20 cross-check · 3,780 values · 1,982.69 μs median per benchmark
+        sweep on Apple M2</small
+      ><a href="https://github.com/Prashant-ambati/mine-change#validation"
+        >Benchmark scope ↗</a
+      >
+    </div>
+  </div>
   <div class="panel" id="analysis"></div>
   <details open>
     <summary>Method and limitations</summary>

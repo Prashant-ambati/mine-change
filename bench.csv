@@ -1,0 +1,2 @@
+rows_per_run,batch_size,fastest_us,median_us,slowest_us,checksum
+420,100,1915.88541,1982.69334,2119.03834,997446294.057653
