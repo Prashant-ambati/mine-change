@@ -2,7 +2,7 @@
 
 When did the frequency of major coal-mine explosions change, and did that knowledge improve prediction?
 
-**[Open live demo](https://prashant-ambati.github.io/mine-change/)** · [Model](model.mjs) · [Tests](model.test.mjs) · [Reference CSV](reference.csv)
+[Showcase](https://prashant-ambati.github.io/Prashant-ambati/showcases/mine-change/) · **[Open live app](https://prashant-ambati.github.io/mine-change/)** · [Model](model.mjs) · [Tests](model.test.mjs) · [Reference CSV](reference.csv)
 
 **[Try the decision analysis](https://prashant-ambati.github.io/mine-change/#research)** · [C++ reference](kernel.hpp) · [Benchmark](bench.csv)
 
@@ -58,3 +58,7 @@ python3 -m http.server 8000
 ```
 
 Open http://localhost:8000. The browser and command line use the same analysis module. Floating-point results can vary in the last digits.
+
+## Browser workspace
+
+Use the run library to save up to 12 reports in this browser and compare them side by side. Export a current run as CSV or JSON, or import a JSON report from this app. Reports include entered text and results. Review them before sharing. Uploaded image pixels are excluded.

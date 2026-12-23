@@ -102,6 +102,14 @@ sliders(
     analyze([data, args])
     const r = study(data, args)
     rows = report(data, args)
+    $('#sweep').textContent =
+      'Prior sensitivity · most likely split and held-out log gain by prior weight. ' +
+      [1, 5, 10, 15]
+        .map((v) => {
+          const b = study(data, [args[0], args[1], v])
+          return v + ' yr → ' + b.mode.year + ' (' + b.gain.toFixed(2) + ')'
+        })
+        .join(' / ')
     metrics([
       ['Most likely split', r.mode.year],
       ['90% credible range', r.lo + '–' + r.hi],

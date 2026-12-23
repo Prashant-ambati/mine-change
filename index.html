@@ -367,9 +367,18 @@
       .line {
         grid-template-columns: 92px 1fr 75px;
       }
+    }</style
+  ><link rel="stylesheet" href="studio.css" /><style>
+    body {
+      --tone: #fa91bf;
+      --size: 9.636363636363637vw;
     }
   </style>
   <header>
+    <a
+      href="https://prashant-ambati.github.io/Prashant-ambati/showcases/mine-change/"
+      >PA / Showcase ↗</a
+    >
     <a href="https://prashant-ambati.github.io/Prashant-ambati/"
       >PA / Project index</a
     ><a href="https://github.com/Prashant-ambati/mine-change"
@@ -388,6 +397,20 @@
       knowledge improve prediction?
     </p>
   </article>
+  <div class="ticker" aria-hidden="true">
+    <span>
+      ✳ Mine Change / Safety and Risk Analytics ✳ Mine Change / Safety and Risk
+      Analytics ✳ Mine Change / Safety and Risk Analytics ✳ Mine Change / Safety
+      and Risk Analytics ✳ Mine Change / Safety and Risk Analytics ✳ Mine Change
+      / Safety and Risk Analytics ✳ Mine Change / Safety and Risk Analytics ✳
+      Mine Change / Safety and Risk Analytics ✳ Mine Change / Safety and Risk
+      Analytics ✳ Mine Change / Safety and Risk Analytics ✳ Mine Change / Safety
+      and Risk Analytics ✳ Mine Change / Safety and Risk Analytics ✳ Mine Change
+      / Safety and Risk Analytics ✳ Mine Change / Safety and Risk Analytics ✳
+      Mine Change / Safety and Risk Analytics ✳ Mine Change / Safety and Risk
+      Analytics
+    </span>
+  </div>
   <main>
     <aside>
       <h2>Model settings</h2>
@@ -404,6 +427,32 @@
       <div id="insight"></div>
     </section>
   </main>
+  <div class="panel" id="sweep"></div>
+  <div id="book" data-app="mine-change">
+    <div class="tools">
+      <h2>Run library</h2>
+      <input
+        id="labelRun"
+        placeholder="Run name"
+        maxlength="64"
+        aria-label="Run name"
+      /><button id="pin">Save snapshot</button
+      ><button id="portable">Export JSON</button
+      ><button id="spread">Run CSV</button
+      ><button id="loadRun">Import JSON</button
+      ><input type="file" hidden id="importRun" accept=".json" /><button
+        id="printRun"
+      >
+        Print
+      </button>
+    </div>
+    <span id="status" role="status"
+      >Compare saved reports below. Saved inputs and results stay in this
+      browser. Uploaded images are excluded.</span
+    >
+    <div id="saved"></div>
+  </div>
+  <script type="module" src="library.js"></script>
   <div id="research" class="panel">
     <div class="row">
       <span class="tag">02 / DECISION ANALYSIS</span
