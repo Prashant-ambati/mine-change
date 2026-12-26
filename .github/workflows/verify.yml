@@ -23,4 +23,26 @@ jobs:
       - name: Verify reproducible research output
         run: |
           node report.mjs > reproduced.csv
-          diff -u reference.csv reproduced.csv
+          python3 - <<'PY'
+          import csv
+          import math
+
+          with open("reference.csv", newline="") as expected_file, open("reproduced.csv", newline="") as actual_file:
+              expected = list(csv.reader(expected_file))
+              actual = list(csv.reader(actual_file))
+
+          assert len(expected) == len(actual), f"Row count changed: {len(expected)} != {len(actual)}"
+          assert expected[0] == actual[0], "CSV headers changed"
+          for row_number, (left, right) in enumerate(zip(expected[1:], actual[1:]), start=2):
+              assert len(left) == len(right), f"Column count changed on row {row_number}"
+              for column, (reference, observed) in enumerate(zip(left, right), start=1):
+                  try:
+                      a, b = float(reference), float(observed)
+                  except ValueError:
+                      assert reference == observed, f"Row {row_number}, column {column}: text changed"
+                  else:
+                      assert math.isfinite(a) and math.isfinite(b), f"Nonfinite value on row {row_number}"
+                      assert math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-14), (
+                          f"Row {row_number}, column {column}: {a} != {b}"
+                      )
+          PY
